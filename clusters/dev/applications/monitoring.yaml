@@ -26,7 +26,7 @@ spec:
               - ReadWriteOnce
             size: 4Gi
           nodeSelector:
-            kubernetes.io/hostname: k3s-02.lab
+            kubernetes.io/hostname: k3s-03.lab
           livenessProbe:
             initialDelaySeconds: 600
             periodSeconds: 10
