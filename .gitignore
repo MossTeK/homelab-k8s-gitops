@@ -1,0 +1,8 @@
+*.key
+*.age
+*.kubeconfig
+kubeconfig*
+*.env
+*.secret.yaml
+*.secret.json
+*.enc.yaml

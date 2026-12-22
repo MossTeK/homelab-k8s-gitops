@@ -1,0 +1,50 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: homelab-k8s-gitops
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/MossTeK/homelab-k8s-gitops.git
+  ref:
+    branch: main
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: flux-components
+  namespace: flux-system
+spec:
+  interval: 10m
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: homelab-k8s-gitops
+  path: ./bootstrap/flux
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: source-controller
+      namespace: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: flux-demo
+  namespace: flux-system
+spec:
+  interval: 1m
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: homelab-k8s-gitops
+  path: ./clusters/flux-demo/workload
+  targetNamespace: flux-demo
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: flux-demo
+      namespace: flux-demo
+  postBuild:
+    substitute:
+      environment: demo
