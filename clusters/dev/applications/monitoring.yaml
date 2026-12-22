@@ -25,6 +25,8 @@ spec:
             accessModes:
               - ReadWriteOnce
             size: 4Gi
+          nodeSelector:
+            kubernetes.io/hostname: k3s-02.lab
           readinessProbe:
             httpGet:
               path: /api/health
