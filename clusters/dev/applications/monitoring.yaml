@@ -27,6 +27,11 @@ spec:
             size: 4Gi
           nodeSelector:
             kubernetes.io/hostname: k3s-02.lab
+          livenessProbe:
+            initialDelaySeconds: 600
+            periodSeconds: 10
+            timeoutSeconds: 30
+            failureThreshold: 30
           admin:
             existingSecret: grafana-admin
             userKey: admin-user
