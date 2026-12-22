@@ -16,6 +16,8 @@ spec:
           enabled: false
         grafana:
           enabled: true
+          deploymentStrategy:
+            type: Recreate
           startupProbe:
             httpGet:
               path: /api/health
@@ -23,6 +25,20 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 90
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30
           admin:
             existingSecret: grafana-admin
             userKey: admin-user
