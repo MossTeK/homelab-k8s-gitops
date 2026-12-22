@@ -16,6 +16,13 @@ spec:
           enabled: false
         grafana:
           enabled: true
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 90
           admin:
             existingSecret: grafana-admin
             userKey: admin-user
