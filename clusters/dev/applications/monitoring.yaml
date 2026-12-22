@@ -18,6 +18,13 @@ spec:
           enabled: true
           defaultDashboardsEnabled: false
           plugins: []
+          persistence:
+            enabled: true
+            type: pvc
+            storageClassName: local-path
+            accessModes:
+              - ReadWriteOnce
+            size: 4Gi
           readinessProbe:
             httpGet:
               path: /api/health
