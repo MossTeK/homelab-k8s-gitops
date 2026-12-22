@@ -42,7 +42,7 @@ Argo CD reconciles the web app in both namespaces from the shared Kustomize base
 
 ## Access and checks
 
-Ingress names are placeholders: `argocd.homelab.test`, `grafana.homelab.test`, `prometheus.homelab.test`, `web-dev.homelab.test`, `web-prod.homelab.test`, and `flux-demo.homelab.test`. Map these names to a reachable private ingress address for a local lab, or use port-forwarding:
+Ingress names are placeholders: `argocd.homelab.test`, `grafana.homelab.test`, `prometheus.homelab.test`, `web-dev.homelab.test`, `web-prod.homelab.test`, and `flux-demo.homelab.test`. Map them to the cluster ingress from a local DNS resolver or hosts file. Grafana and Prometheus are served through the K3s Traefik ingress, and both require local reachability. The installed lab was verified through the public GitHub repository's manifests and private `.test` ingress on the operator host; no cluster IP is published here. Port-forwarding is also available:
 
 ```bash
 kubectl -n argocd port-forward service/argocd-server 8080:80
