@@ -18,8 +18,6 @@ spec:
           enabled: true
           defaultDashboardsEnabled: false
           plugins: []
-          deploymentStrategy:
-            type: Recreate
           readinessProbe:
             httpGet:
               path: /api/health
