@@ -18,11 +18,6 @@ spec:
           enabled: true
           defaultDashboardsEnabled: false
           plugins: []
-          livenessProbe:
-            initialDelaySeconds: 600
-            periodSeconds: 10
-            timeoutSeconds: 30
-            failureThreshold: 10
           persistence:
             enabled: true
             type: pvc
@@ -32,20 +27,6 @@ spec:
             size: 4Gi
           nodeSelector:
             kubernetes.io/hostname: k3s-02.lab
-          readinessProbe:
-            httpGet:
-              path: /api/health
-              port: 3000
-            periodSeconds: 10
-            timeoutSeconds: 5
-            failureThreshold: 30
-          livenessProbe:
-            httpGet:
-              path: /healthz
-              port: 3000
-            periodSeconds: 10
-            timeoutSeconds: 5
-            failureThreshold: 30
           admin:
             existingSecret: grafana-admin
             userKey: admin-user
