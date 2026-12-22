@@ -16,6 +16,8 @@ spec:
           enabled: false
         grafana:
           enabled: true
+          defaultDashboardsEnabled: false
+          plugins: []
           deploymentStrategy:
             type: Recreate
           readinessProbe:
